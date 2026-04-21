@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARANGAZI SECONDARY SCHOOL · Live Shared Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a3f5a 0%, #0a2533 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .portal {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 3.2rem 3.2rem 2.5rem 2.5rem;
+            box-shadow: 0 35px 60px -8px #02131e;
+            border: 1px solid rgba(255,255,255,0.8);
+            overflow: hidden;
+        }
+
+        .ks-header {
+            background: #07212e;
+            color: white;
+            padding: 1.6rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-radius: 3.2rem 3.2rem 0 0;
+        }
+
+        .ks-header h1 {
+            font-weight: 600;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .ks-header h1 span {
+            background: #eab308;
+            font-size: 0.9rem;
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            color: #07212e;
+            font-weight: 700;
+        }
+
+        .admin-link {
+            background: rgba(255,255,255,0.08);
+            border: 1.5px solid #3a6c8c;
+            color: #d9ecff;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .admin-link:hover {
+            background: #eab308;
+            color: #07212e;
+            border-color: #eab308;
+        }
+
+        .student-panel {
+            padding: 2.2rem 2.5rem 2rem;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #0b2f44;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #1b5777;
+            color: white;
+            border-radius: 60px;
+            padding: 0.4rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .sync-btn {
+            background: #eab308;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #07212e;
+            margin-left: auto;
+        }
+
+        .senior-row {
+            background: white;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 8px 18px rgba(0,20,30,0.1);
+            border: 1px solid #c4d7e6;
+        }
+
+        .senior-label {
+            font-weight: 700;
+            color: #0b2f44;
+            font-size: 1.2rem;
+        }
+
+        .senior-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .senior-btn {
+            background: #e3effa;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0f4a6b;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 2px solid transparent;
+        }
+        .senior-btn.active {
+            background: #07212e;
+            color: white;
+            box-shadow: 0 5px 0 #02131d;
+            transform: translateY(-3px);
+            border-color: #eab308;
+        }
+
+        .assessment-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.2rem;
+            margin: 1.5rem 0 1.8rem;
+        }
+
+        .card {
+            flex: 1 1 280px;
+            background: white;
+            border-radius: 2.2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 2px solid rgba(7,33,46,0.15);
+            box-shadow: 0 18px 28px -10px #0a2a3b;
+            transition: 0.2s;
+        }
+        .card.formative { border-bottom: 10px solid #2b7a4b; }
+        .card.summative { border-bottom: 10px solid #b4533e; }
+
+        .card h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .card.formative h3 { color: #1c6e3e; }
+        .card.summative h3 { color: #aa3e2b; }
+
+        .link-status {
+            font-size: 1rem;
+            margin: 0.8rem 0 1.2rem;
+            font-weight: 600;
+        }
+        .status-ready { color: #1f7a4a; }
+        .status-missing { color: #b4533e; }
+
+        .start-btn {
+            background: #07212e;
+            color: white;
+            border: none;
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 0 #03161f;
+            transition: 0.1s;
+        }
+        .start-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #03161f;
+        }
+        .start-btn.loading {
+            opacity: 0.7;
+            cursor: wait;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #03161f;
+        }
+
+        .info-message {
+            background: #daeaf5;
+            border-radius: 60px;
+            padding: 0.9rem 2rem;
+            color: #0a2d44;
+            font-weight: 600;
+            display: inline-block;
+            border-left: 6px solid #eab308;
+        }
+
+        .debug-panel {
+            background: #f8f2d5;
+            border-radius: 20px;
+            padding: 1rem 1.8rem;
+            margin-top: 1.5rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px dashed #b68b40;
+            display: none;
+        }
+        .debug-panel.visible { display: block; }
+
+        .activity-panel {
+            margin-top: 2rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: 2rem;
+            padding: 1.2rem 1.8rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid white;
+        }
+        .activity-list {
+            list-style: none;
+            max-height: 110px;
+            overflow-y: auto;
+            color: #1d4e6e;
+        }
+        .activity-list li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #98b9d3;
+        }
+
+        /* ADMIN DASHBOARD */
+        .admin-dashboard {
+            display: none;
+            padding: 2rem 2.5rem 2.5rem;
+            background: #e3edf6;
+            border-top: 5px solid #eab308;
+        }
+        .admin-dashboard.active { display: block; }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        .close-admin {
+            background: #b4533e;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .admin-tools {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+        }
+
+        .link-input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            background: #f2f9ff;
+            padding: 1.5rem;
+            border-radius: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .link-input-group select, .link-input-group input {
+            flex: 1 1 150px;
+            padding: 0.9rem 1.2rem;
+            border-radius: 60px;
+            border: 1.5px solid #b0cde0;
+            background: white;
+            font-size: 1rem;
+        }
+
+        .btn-save {
+            background: #2b7a4b;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-save.reset { background: #b4533e; }
+        .btn-save.test { background: #1e5f8e; }
+
+        .links-list {
+            background: #f2f9ff;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.7rem 0.3rem;
+            border-bottom: 1px solid #cbdae6;
+            flex-wrap: wrap;
+        }
+        .remove-link {
+            background: none;
+            border: none;
+            color: #b91c1c;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .credits {
+            text-align: center;
+            margin-top: 1rem;
+            color: #cde1ef;
+        }
+
+        /* credential modal */
+        .credential-overlay {
+            background: rgba(0,0,0,0.55);
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .credential-box {
+            background: white;
+            max-width: 400px;
+            width: 90%;
+            padding: 2.5rem 2rem;
+            border-radius: 2.8rem;
+            text-align: center;
+        }
+        .credential-box input {
+            width: 100%;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            border-radius: 60px;
+            border: 1.5px solid #b8d0e3;
+        }
+        .credential-box button {
+            background: #07212e;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .error-msg { color: #b91c1c; margin-top: 1rem; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="portal">
+    <div class="ks-header">
+        <h1>🏫 KARANGAZI SECONDARY SCHOOL<span>Live Shared</span></h1>
+        <div class="admin-link" id="adminShowLink">🔐 </div>
+    </div>
+
+    <!-- STUDENT PANEL -->
+    <div class="student-panel">
+        <div class="greeting">
+            <span>📚 Choose your Senior level</span>
+            <span class="badge" id="selectedSeniorBadge">Senior 1</span>
+            <button class="sync-btn" id="studentSyncBtn">🔄 Sync now</button>
+        </div>
+
+        <!-- SENIOR 1–6 SELECTOR -->
+        <div class="senior-row">
+            <span class="senior-label">🎓 Senior</span>
+            <div class="senior-buttons" id="seniorButtonGroup">
+                <button class="senior-btn active" data-senior="1">Senior 1</button>
+                <button class="senior-btn" data-senior="2">Senior 2</button>
+                <button class="senior-btn" data-senior="3">Senior 3</button>
+                <button class="senior-btn" data-senior="4">Senior 4</button>
+                <button class="senior-btn" data-senior="5">Senior 5</button>
+                <button class="senior-btn" data-senior="6">Senior 6</button>
+            </div>
+        </div>
+
+        <!-- ASSESSMENT CARDS -->
+        <div class="assessment-cards">
+            <div class="card formative">
+                <h3>📘 FORMATIVE</h3>
+                <p>quizzes · classwork · practice</p>
+                <div class="link-status" id="formativeStatus">—</div>
+                <button class="start-btn" id="startFormativeBtn">▶ START NOW</button>
+            </div>
+            <div class="card summative">
+                <h3>📕 SUMMATIVE</h3>
+                <p>exams · term papers · tests</p>
+                <div class="link-status" id="summativeStatus">—</div>
+                <button class="start-btn" id="startSummativeBtn">▶ START NOW</button>
+            </div>
+        </div>
+
+        <div id="studentMessage" class="info-message">✅ Select Senior and assessment</div>
+
+        <!-- DEBUG PANEL (Ctrl+Shift+D) -->
+        <div class="debug-panel" id="debugPanel">
+            <strong>☁️ Live cloud data (JSONBin):</strong>
+            <pre id="debugContent" style="margin-top:8px;"></pre>
+        </div>
+
+        <div class="activity-panel">
+            <h4>📋 Recent activity</h4>
+            <ul class="activity-list" id="activityLog"><li>👋 Ready</li></ul>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+            <h2>🛠️ Admin — manage links (shared cloud)</h2>
+            <button class="close-admin" id="closeAdminBtn">✕ Close</button>
+        </div>
+        <div class="admin-tools">
+            <h3 style="margin-bottom: 1rem;">🔗 Add / update link</h3>
+            <div class="link-input-group">
+                <select id="adminSeniorSelect">
+                    <option value="1">Senior 1</option><option value="2">Senior 2</option>
+                    <option value="3">Senior 3</option><option value="4">Senior 4</option>
+                    <option value="5">Senior 5</option><option value="6">Senior 6</option>
+                </select>
+                <select id="adminTypeSelect">
+                    <option value="formative">📘 Formative</option>
+                    <option value="summative">📕 Summative</option>
+                </select>
+                <input type="url" id="adminLinkInput" placeholder="https://forms.gle/..." value="">
+                <button class="btn-save" id="adminSaveBtn">💾 Save to cloud</button>
+            </div>
+            <div class="links-list">
+                <h4>📌 Stored links (Senior 1–6) – live from cloud</h4>
+                <div id="adminLinksContainer">loading...</div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="btn-save reset" id="adminResetAllBtn">♻️ Reset all links</button>
+                    <button class="btn-save test" id="adminTestCurrentBtn">🔍 Test current link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CREDENTIAL MODAL -->
+<div id="credentialModal" class="credential-overlay hidden">
+    <div class="credential-box">
+        <h4>🔒 Authorized Access </h4>
+        <input type="text" value="administrator" readonly disabled style="background:#eef3f8;">
+        <input type="password" id="adminPassInput" placeholder="Enter password" autocomplete="off">
+        <button id="submitCredentialBtn">access dashboard</button>
+        <div id="credentialError" class="error-msg hidden">⛔ Incorrect password</div>
+    </div>
+</div>
+<div class="credits">© KARANGAZI SECONDARY SCHOOL · Real-Time Shared Portal</div>
+
+<script>
+    (function(){
+        "use strict";
+
+        // ---------- CONFIGURATION – REPLACE WITH YOUR JSONBIN CREDENTIALS ----------
+        const JSONBIN_BIN_ID = '69e35f5136566621a8c7b61f';           // e.g., '61234abc5678def90123'
+        const JSONBIN_MASTER_KEY = '$2a$10$jyxSLLAb.OIQ5IvzTeoQO.5Kip3lMHVSnYu04EtyelukH/JjT9C7u'; // your secret master key
+
+        // ---------- GLOBAL DATA (synced from cloud) ----------
+        let linksDB = {
+            formative: { '1':'', '2':'', '3':'', '4':'', '5':'', '6':'' },
+            summative: { '1':'', '2':'', '3':'', '4':'', '5':'', '6':'' }
+        };
+
+        // ---------- API FUNCTIONS (JSONBin.io) ----------
+        async function fetchFromCloud() {
+            try {
+                const response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+                    headers: { 'X-Master-Key': JSONBIN_MASTER_KEY }
+                });
+                if (!response.ok) throw new Error('Failed to fetch');
+                const data = await response.json();
+                // Merge to ensure all senior fields exist
+                const cloud = data.record;
+                ['1','2','3','4','5','6'].forEach(s => {
+                    if (!cloud.formative) cloud.formative = {};
+                    if (!cloud.summative) cloud.summative = {};
+                    if (typeof cloud.formative[s] !== 'string') cloud.formative[s] = '';
+                    if (typeof cloud.summative[s] !== 'string') cloud.summative[s] = '';
+                });
+                linksDB = cloud;
+                return true;
+            } catch (error) {
+                console.warn('Cloud fetch error, using default structure');
+                return false;
+            }
+        }
+
+        async function saveToCloud(data) {
+            try {
+                const response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': JSONBIN_MASTER_KEY,
+                        'versioning': 'false'
+                    },
+                    body: JSON.stringify(data)
+                });
+                if (!response.ok) throw new Error('Save failed');
+                return true;
+            } catch (error) {
+                alert('⚠️ Failed to save to cloud. Check your internet connection.');
+                return false;
+            }
+        }
+
+        // ---------- DOM elements ----------
+        const seniorBtns = document.querySelectorAll('.senior-btn');
+        const selectedSeniorBadge = document.getElementById('selectedSeniorBadge');
+        const startFormative = document.getElementById('startFormativeBtn');
+        const startSummative = document.getElementById('startSummativeBtn');
+        const studentMessage = document.getElementById('studentMessage');
+        const formativeStatus = document.getElementById('formativeStatus');
+        const summativeStatus = document.getElementById('summativeStatus');
+        const activityLog = document.getElementById('activityLog');
+        const adminShowLink = document.getElementById('adminShowLink');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const closeAdminBtn = document.getElementById('closeAdminBtn');
+        const adminSenior = document.getElementById('adminSeniorSelect');
+        const adminType = document.getElementById('adminTypeSelect');
+        const adminLinkInput = document.getElementById('adminLinkInput');
+        const adminSaveBtn = document.getElementById('adminSaveBtn');
+        const adminLinksContainer = document.getElementById('adminLinksContainer');
+        const adminResetAll = document.getElementById('adminResetAllBtn');
+        const adminTestBtn = document.getElementById('adminTestCurrentBtn');
+        const studentSyncBtn = document.getElementById('studentSyncBtn');
+        const debugPanel = document.getElementById('debugPanel');
+        const debugContent = document.getElementById('debugContent');
+        const modal = document.getElementById('credentialModal');
+        const adminPassInput = document.getElementById('adminPassInput');
+        const submitCredential = document.getElementById('submitCredentialBtn');
+        const credentialError = document.getElementById('credentialError');
+
+        let currentSenior = '1';
+
+        function addActivity(msg) {
+            const li = document.createElement('li');
+            li.textContent = msg;
+            activityLog.prepend(li);
+            if(activityLog.children.length > 7) activityLog.removeChild(activityLog.lastElementChild);
+        }
+
+        // Update student card indicators
+        function updateLinkStatusIndicators() {
+            const formLink = linksDB.formative[currentSenior];
+            const summLink = linksDB.summative[currentSenior];
+            formativeStatus.innerHTML = formLink ? '<span class="status-ready">✅ Link ready</span>' : '<span class="status-missing">⚠️ No link set</span>';
+            summativeStatus.innerHTML = summLink ? '<span class="status-ready">✅ Link ready</span>' : '<span class="status-missing">⚠️ No link set</span>';
+        }
+
+        function updateDebugPanel() {
+            debugContent.textContent = JSON.stringify(linksDB, null, 2);
+        }
+
+        // Full refresh from cloud
+        async function fullCloudRefresh() {
+            studentMessage.innerText = '☁️ Syncing with cloud...';
+            const success = await fetchFromCloud();
+            if (success) {
+                updateLinkStatusIndicators();
+                updateDebugPanel();
+                renderAdminLinks();
+                studentMessage.innerText = `📌 Senior ${currentSenior} · cloud synced`;
+                addActivity('🔄 Synced with cloud');
+            } else {
+                studentMessage.innerText = '⚠️ Could not reach cloud. Using cached data.';
+                addActivity('❌ Cloud sync failed');
+            }
+        }
+
+        // Render admin links (from current linksDB)
+        function renderAdminLinks() {
+            const seniors = ['1','2','3','4','5','6'];
+            let html = '';
+            ['formative','summative'].forEach(type => {
+                seniors.forEach(s => {
+                    const url = linksDB[type][s] || '';
+                    const label = type==='formative' ? '📘 Formative' : '📕 Summative';
+                    if(url) {
+                        html += `<div class="link-item"><span><strong>${label} Senior ${s}:</strong> <a href="${url}" target="_blank">${url.substring(0,40)}${url.length>40?'…':''}</a></span>
+                            <button class="remove-link" data-type="${type}" data-senior="${s}">✖</button></div>`;
+                    } else {
+                        html += `<div class="link-item" style="opacity:0.7;"><span><strong>${label} Senior ${s}:</strong> <em>— no link —</em></span>
+                            <button class="remove-link" data-type="${type}" data-senior="${s}" disabled style="opacity:0.3;">✖</button></div>`;
+                    }
+                });
+            });
+            adminLinksContainer.innerHTML = html;
+            document.querySelectorAll('.remove-link:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const type = btn.dataset.type;
+                    const senior = btn.dataset.senior;
+                    linksDB[type][senior] = '';
+                    const saved = await saveToCloud(linksDB);
+                    if (saved) {
+                        await fullCloudRefresh();
+                        addActivity(`🗑️ removed ${type} Senior ${senior}`);
+                    }
+                });
+            });
+        }
+
+        // Senior selection
+        seniorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                seniorBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentSenior = btn.dataset.senior;
+                selectedSeniorBadge.innerText = `Senior ${currentSenior}`;
+                updateLinkStatusIndicators();
+                studentMessage.innerText = `📌 Senior ${currentSenior} selected`;
+                addActivity(`🎓 switched to Senior ${currentSenior}`);
+            });
+        });
+
+        // Start assessment
+        function handleStart(type) {
+            const link = linksDB[type]?.[currentSenior];
+            if (!link || link.trim() === '') {
+                const msg = `⚠️ No ${type} link set for Senior ${currentSenior}.`;
+                studentMessage.innerText = msg;
+                addActivity(`❌ ${msg}`);
+                return;
+            }
+            let finalUrl = link.trim();
+            if (!finalUrl.startsWith('http://') && !finalUrl.startsWith('https://')) {
+                finalUrl = 'https://' + finalUrl;
+            }
+            const btn = (type === 'formative') ? startFormative : startSummative;
+            const originalText = btn.innerHTML;
+            btn.classList.add('loading');
+            btn.innerHTML = '⏳ opening ...';
+            setTimeout(() => {
+                const newWin = window.open(finalUrl, '_blank', 'noopener,noreferrer');
+                if (!newWin) {
+                    studentMessage.innerText = '⚠️ Popup blocked. Allow popups.';
+                    addActivity('🚫 popup blocked');
+                } else {
+                    studentMessage.innerText = `✅ ${type} opened for Senior ${currentSenior}`;
+                    addActivity(`📤 ${type} · Senior ${currentSenior}`);
+                }
+                btn.classList.remove('loading');
+                btn.innerHTML = originalText;
+            }, 250);
+        }
+
+        startFormative.addEventListener('click', () => handleStart('formative'));
+        startSummative.addEventListener('click', () => handleStart('summative'));
+
+        // Manual sync button
+        studentSyncBtn.addEventListener('click', fullCloudRefresh);
+
+        // ADMIN LOGIN
+        adminShowLink.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            adminPassInput.value = '';
+            credentialError.classList.add('hidden');
+            adminPassInput.focus();
+        });
+        submitCredential.addEventListener('click', () => {
+            if (adminPassInput.value.trim() === 'Sam@1442') {
+                modal.classList.add('hidden');
+                adminDashboard.classList.add('active');
+                renderAdminLinks();
+                addActivity('🔓 Admin logged in');
+            } else {
+                credentialError.classList.remove('hidden');
+            }
+        });
+        adminPassInput.addEventListener('keypress', e => { if(e.key==='Enter') submitCredential.click(); });
+        modal.addEventListener('click', e => { if(e.target === modal) modal.classList.add('hidden'); });
+        closeAdminBtn.addEventListener('click', () => {
+            adminDashboard.classList.remove('active');
+            addActivity('🔒 Admin panel closed');
+        });
+
+        // Save new link (admin)
+        adminSaveBtn.addEventListener('click', async () => {
+            const senior = adminSenior.value;
+            const type = adminType.value;
+            let url = adminLinkInput.value.trim();
+            if(!url) { alert('Please enter a URL'); return; }
+            if(!url.match(/^https?:\/\//i)) url = 'https://' + url;
+            linksDB[type][senior] = url;
+            const saved = await saveToCloud(linksDB);
+            if (saved) {
+                await fullCloudRefresh();  // re-fetch to be sure
+                adminLinkInput.value = '';
+                addActivity(`➕ ${type} link saved for Senior ${senior} (cloud)`);
+            }
+        });
+
+        // Test current selected link
+        adminTestBtn.addEventListener('click', () => {
+            const senior = adminSenior.value;
+            const type = adminType.value;
+            const link = linksDB[type][senior];
+            if(!link) {
+                alert(`No ${type} link stored for Senior ${senior}`);
+                return;
+            }
+            let finalUrl = link.trim();
+            if (!finalUrl.startsWith('http://') && !finalUrl.startsWith('https://')) finalUrl = 'https://' + finalUrl;
+            window.open(finalUrl, '_blank');
+        });
+
+        adminResetAll.addEventListener('click', async () => {
+            if(confirm('Delete ALL stored links for every senior?')) {
+                linksDB = {
+                    formative: { '1':'', '2':'', '3':'', '4':'', '5':'', '6':'' },
+                    summative: { '1':'', '2':'', '3':'', '4':'', '5':'', '6':'' }
+                };
+                const saved = await saveToCloud(linksDB);
+                if (saved) {
+                    await fullCloudRefresh();
+                    addActivity('⚠️ All links reset (cloud)');
+                    studentMessage.innerText = '🔄 All links cleared by admin';
+                }
+            }
+        });
+
+        // Debug panel toggle
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.code === 'KeyD') {
+                e.preventDefault();
+                debugPanel.classList.toggle('visible');
+                if(debugPanel.classList.contains('visible')) updateDebugPanel();
+            }
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+            }
+        });
+
+        // Initial load from cloud
+        (async function init() {
+            await fullCloudRefresh();
+            addActivity('🚀 Portal ready · shared cloud storage');
+        })();
+    })();
+</script>
+</body>
+</html>
